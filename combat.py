@@ -7,5 +7,7 @@ def attack(attacker, defender):
     if random.random() < 0.2:
         damage *= 2
         print("CRITICAL HIT!")
+    armor = defender.get("armor", 0)
+    damage = max(0, damage - armor)
     defender["hp"] -= damage
     print(attacker["name"], "hits", defender["name"], "for", damage)
